@@ -1,0 +1,48 @@
+{
+  "title": "Runpod DeepFilterNet (Denoise · Dereverb · Level-Norm · VAD)",
+  "description": "Serverless speech-enhancement worker built on DeepFilterNet3 — the state-of-the-art deep noise suppressor for real-time-grade audio. Cleans up phone calls, podcasts, field recordings, and voicemails before downstream STT (Whisper) or speaker diarization (pyannote). Supports denoise, dereverberation (DFN3 post-filter), LUFS/peak level normalization, and VAD (webrtcvad) speech-interval extraction. CPU-capable, GPU-faster. Accepts public audio URLs or base64-encoded payloads; returns base64 WAV/MP3/FLAC plus loudness + VAD metadata.",
+  "type": "serverless",
+  "category": "audio",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 8,
+    "presets": [
+      {
+        "name": "Denoise (default, DeepFilterNet3)",
+        "defaults": {
+          "DFN_MODEL": "DeepFilterNet3"
+        }
+      },
+      {
+        "name": "Denoise + LUFS Normalize (broadcast-ready -23 LUFS)",
+        "defaults": {
+          "DFN_MODEL": "DeepFilterNet3"
+        }
+      },
+      {
+        "name": "Dereverb (DFN3 post-filter)",
+        "defaults": {
+          "DFN_MODEL": "DeepFilterNet3"
+        }
+      },
+      {
+        "name": "VAD Only (webrtcvad speech intervals)",
+        "defaults": {
+          "DFN_MODEL": "DeepFilterNet3"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "DFN_MODEL",
+        "input": {
+          "name": "DeepFilterNet model",
+          "type": "string",
+          "description": "Which DeepFilterNet checkpoint to load. Options: DeepFilterNet, DeepFilterNet2, DeepFilterNet3 (default, recommended). DFN3 has the best SNR gain and supports partial-attenuation and dereverb tilt.",
+          "default": "DeepFilterNet3"
+        }
+      }
+    ]
+  }
+}
