@@ -1,0 +1,9 @@
+runpod
+deepfilternet
+torch
+torchaudio
+numpy
+soundfile
+requests
+pyloudnorm
+webrtcvad
