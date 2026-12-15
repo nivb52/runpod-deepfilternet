@@ -1,8 +1,11 @@
 runpod
-deepfilternet
+appdirs
+loguru
+sympy
+packaging
 torch
 torchaudio
-numpy
+numpy<2
 soundfile
 requests
 pyloudnorm
